@@ -97,6 +97,7 @@ type Anime = {
   } | null;
   coverImage?: { extraLarge?: string | null; large?: string | null } | null;
   tags?: Array<{ name?: string | null }> | null;
+  logoUrl?: string;
 };
 
 type AniListPage = {
@@ -133,6 +134,42 @@ const QUERY = `
     }
   }
 `;
+
+const logoCache = new Map<number, string | null>();
+
+async function fetchClearLogo(id: number) {
+  if (logoCache.has(id)) return logoCache.get(id) ?? null;
+  try {
+    const response = await fetch(`https://api.ani.zip/mappings?anilist_id=${id}`);
+    if (!response.ok) throw new Error("Logo request failed");
+    const result = (await response.json()) as {
+      images?: Array<{ coverType?: string; url?: string }>;
+      titles?: { en?: string };
+    };
+    const logo = result.titles?.en
+      ? result.images?.find((image) => image.coverType === "Clearlogo")?.url ?? null
+      : null;
+    logoCache.set(id, logo);
+    return logo;
+  } catch {
+    logoCache.set(id, null);
+    return null;
+  }
+}
+
+async function addClearLogos(items: Anime[]) {
+  const enriched: Anime[] = [];
+  const batchSize = 8;
+  for (let index = 0; index < items.length; index += batchSize) {
+    const batch = items.slice(index, index + batchSize);
+    const logos = await Promise.all(batch.map((item) => fetchClearLogo(item.id)));
+    batch.forEach((item, itemIndex) => {
+      const logoUrl = logos[itemIndex];
+      if (logoUrl) enriched.push({ ...item, logoUrl });
+    });
+  }
+  return enriched;
+}
 
 function normalize(value: string) {
   return value
@@ -232,8 +269,10 @@ function BrowsePage() {
         const result = await fetchAnimePage(nextPage, tab, sort);
         if (currentRequest !== requestId.current) return;
         const filtered = result.media.filter((item) => isAllowedAnime(item, tab));
+        const withLogos = await addClearLogos(filtered);
+        if (currentRequest !== requestId.current) return;
         setAnime((current) => {
-          const source = reset ? filtered : [...current, ...filtered];
+          const source = reset ? withLogos : [...current, ...withLogos];
           return Array.from(new Map(source.map((item) => [item.id, item])).values());
         });
         setHasMore(result.pageInfo.hasNextPage);
@@ -322,12 +361,20 @@ function BrowsePage() {
         {anime.map((item) => {
           const title = item.title?.english?.trim();
           const image = item.coverImage?.extraLarge ?? item.coverImage?.large;
-          if (!title || !image) return null;
+          if (!title || !image || !item.logoUrl) return null;
           return (
             <article className="anime-item" key={item.id}>
               <div className="anime-cover">
                 <img src={image} alt={`${title} cover`} loading="lazy" referrerPolicy="no-referrer" />
-                <div className="cover-title">{title}</div>
+                <div className="cover-logo-wrap">
+                  <img
+                    className="cover-logo"
+                    src={item.logoUrl}
+                    alt={`${title} logo`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
               </div>
             </article>
           );
