@@ -8,6 +8,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { getEnglishAnimeLogos } from "@/lib/anime-logos.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -97,6 +99,7 @@ type Anime = {
   } | null;
   coverImage?: { extraLarge?: string | null; large?: string | null } | null;
   tags?: Array<{ name?: string | null }> | null;
+  logoUrl?: string;
 };
 
 type AniListPage = {
@@ -222,6 +225,7 @@ function BrowsePage() {
   const [error, setError] = useState(false);
   const requestId = useRef(0);
   const sentinel = useRef<HTMLDivElement>(null);
+  const fetchEnglishLogos = useServerFn(getEnglishAnimeLogos);
 
   const load = useCallback(
     async (nextPage: number, reset: boolean) => {
@@ -232,8 +236,16 @@ function BrowsePage() {
         const result = await fetchAnimePage(nextPage, tab, sort);
         if (currentRequest !== requestId.current) return;
         const filtered = result.media.filter((item) => isAllowedAnime(item, tab));
+        const logoMap = await fetchEnglishLogos({
+          data: { ids: filtered.map((item) => item.id) },
+        });
+        const withLogos = filtered.flatMap((item) => {
+          const logoUrl = logoMap[String(item.id)];
+          return logoUrl ? [{ ...item, logoUrl }] : [];
+        });
+        if (currentRequest !== requestId.current) return;
         setAnime((current) => {
-          const source = reset ? filtered : [...current, ...filtered];
+          const source = reset ? withLogos : [...current, ...withLogos];
           return Array.from(new Map(source.map((item) => [item.id, item])).values());
         });
         setHasMore(result.pageInfo.hasNextPage);
@@ -244,7 +256,7 @@ function BrowsePage() {
         if (currentRequest === requestId.current) setLoading(false);
       }
     },
-    [sort, tab],
+    [fetchEnglishLogos, sort, tab],
   );
 
   useEffect(() => {
@@ -322,12 +334,20 @@ function BrowsePage() {
         {anime.map((item) => {
           const title = item.title?.english?.trim();
           const image = item.coverImage?.extraLarge ?? item.coverImage?.large;
-          if (!title || !image) return null;
+          if (!title || !image || !item.logoUrl) return null;
           return (
             <article className="anime-item" key={item.id}>
               <div className="anime-cover">
                 <img src={image} alt={`${title} cover`} loading="lazy" referrerPolicy="no-referrer" />
-                <div className="cover-title">{title}</div>
+                <div className="cover-logo-wrap">
+                  <img
+                    className="cover-logo"
+                    src={item.logoUrl}
+                    alt={`${title} logo`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
               </div>
             </article>
           );

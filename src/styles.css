@@ -228,20 +228,25 @@
   }
 
   .anime-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cover-title {
+  .cover-logo-wrap {
     position: absolute;
     z-index: 1;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    left: 0.5rem;
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--color-foreground);
-    font-size: 0.6875rem;
-    font-weight: 800;
-    line-height: 1.25;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    right: 0.625rem;
+    bottom: 0.625rem;
+    left: 0.625rem;
+    display: flex;
+    min-height: 2.5rem;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .anime-cover .cover-logo {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 3.25rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0.125rem 0.25rem oklch(0.05 0 0 / 0.8));
   }
 
   .catalog-message {
