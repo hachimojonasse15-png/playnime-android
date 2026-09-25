@@ -8,6 +8,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { getEnglishAnimeLogos } from "@/lib/anime-logos.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -135,42 +137,6 @@ const QUERY = `
   }
 `;
 
-const logoCache = new Map<number, string | null>();
-
-async function fetchClearLogo(id: number) {
-  if (logoCache.has(id)) return logoCache.get(id) ?? null;
-  try {
-    const response = await fetch(`https://api.ani.zip/mappings?anilist_id=${id}`);
-    if (!response.ok) throw new Error("Logo request failed");
-    const result = (await response.json()) as {
-      images?: Array<{ coverType?: string; url?: string }>;
-      titles?: { en?: string };
-    };
-    const logo = result.titles?.en
-      ? result.images?.find((image) => image.coverType === "Clearlogo")?.url ?? null
-      : null;
-    logoCache.set(id, logo);
-    return logo;
-  } catch {
-    logoCache.set(id, null);
-    return null;
-  }
-}
-
-async function addClearLogos(items: Anime[]) {
-  const enriched: Anime[] = [];
-  const batchSize = 8;
-  for (let index = 0; index < items.length; index += batchSize) {
-    const batch = items.slice(index, index + batchSize);
-    const logos = await Promise.all(batch.map((item) => fetchClearLogo(item.id)));
-    batch.forEach((item, itemIndex) => {
-      const logoUrl = logos[itemIndex];
-      if (logoUrl) enriched.push({ ...item, logoUrl });
-    });
-  }
-  return enriched;
-}
-
 function normalize(value: string) {
   return value
     .toLowerCase()
@@ -259,6 +225,7 @@ function BrowsePage() {
   const [error, setError] = useState(false);
   const requestId = useRef(0);
   const sentinel = useRef<HTMLDivElement>(null);
+  const fetchEnglishLogos = useServerFn(getEnglishAnimeLogos);
 
   const load = useCallback(
     async (nextPage: number, reset: boolean) => {
@@ -269,7 +236,13 @@ function BrowsePage() {
         const result = await fetchAnimePage(nextPage, tab, sort);
         if (currentRequest !== requestId.current) return;
         const filtered = result.media.filter((item) => isAllowedAnime(item, tab));
-        const withLogos = await addClearLogos(filtered);
+        const logoMap = await fetchEnglishLogos({
+          data: { ids: filtered.map((item) => item.id) },
+        });
+        const withLogos = filtered.flatMap((item) => {
+          const logoUrl = logoMap[String(item.id)];
+          return logoUrl ? [{ ...item, logoUrl }] : [];
+        });
         if (currentRequest !== requestId.current) return;
         setAnime((current) => {
           const source = reset ? withLogos : [...current, ...withLogos];
@@ -283,7 +256,7 @@ function BrowsePage() {
         if (currentRequest === requestId.current) setLoading(false);
       }
     },
-    [sort, tab],
+    [fetchEnglishLogos, sort, tab],
   );
 
   useEffect(() => {
