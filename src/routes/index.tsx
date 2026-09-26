@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Compass,
   Home,
@@ -290,9 +290,9 @@ function BrowsePage() {
           <button className="icon-button" type="button" aria-label="Search">
             <Search aria-hidden="true" />
           </button>
-          <button className="icon-button" type="button" aria-label="Account">
+          <Link className="icon-button" to="/account" aria-label="Account">
             <UserRound aria-hidden="true" />
-          </button>
+          </Link>
         </header>
 
         <div className="flex gap-6 px-4" aria-label="Browse category">
@@ -366,7 +366,7 @@ function BrowsePage() {
         <button type="button"><Home aria-hidden="true" /><span>Home</span></button>
         <button type="button"><Library aria-hidden="true" /><span>My Lists</span></button>
         <button className="is-active" type="button"><Compass aria-hidden="true" /><span>Browse</span></button>
-        <button type="button"><UserRound aria-hidden="true" /><span>Account</span></button>
+        <Link to="/account"><UserRound aria-hidden="true" /><span>Account</span></Link>
       </nav>
     </main>
   );
