@@ -150,10 +150,27 @@ function AccountPage() {
   const [choiceError, setChoiceError] = useState(false);
   const [toast, setToast] = useState("");
 
+  const navigate = useNavigate();
   useEffect(() => {
-    setProfile(readProfile());
-    setReady(true);
-  }, []);
+    let off = () => {};
+    void getFirebaseAuth().then(async (auth) => {
+      const { onAuthStateChanged } = await import("firebase/auth");
+      off = onAuthStateChanged(auth, (user) => {
+        if (!user) { void navigate({ to: "/welcome", replace: true }); return; }
+        const saved = readProfile();
+        const next = {
+          ...saved,
+          email: user.email ?? "",
+          name: saved.name !== defaultProfile.name ? saved.name : (user.displayName ?? saved.name),
+          username: saved.username !== defaultProfile.username ? saved.username : (user.displayName ?? user.email?.split("@")[0] ?? saved.username).replace(/\s+/g, "").slice(0, 18),
+          avatar: saved.avatar || user.photoURL || "",
+        };
+        setProfile(next);
+        setReady(true);
+      });
+    });
+    return () => off();
+  }, [navigate]);
 
   useEffect(() => {
     if (!toast) return;
@@ -219,11 +236,24 @@ function AccountPage() {
     setPanel(null);
   };
 
-  const logOut = () => {
+  const logOut = async () => {
+    const auth = await getFirebaseAuth();
+    const { signOut } = await import("firebase/auth");
+    await signOut(auth);
     window.localStorage.removeItem(PROFILE_KEY);
-    setProfile(defaultProfile);
-    setPanel(null);
-    setToast("Profile cleared from this device");
+    void navigate({ to: "/welcome", replace: true });
+  };
+
+  const resetPassword = async () => {
+    if (!profile.email) return;
+    try {
+      const auth = await getFirebaseAuth();
+      const { sendPasswordResetEmail } = await import("firebase/auth");
+      await sendPasswordResetEmail(auth, profile.email);
+      setToast("Reset link sent to your email");
+    } catch {
+      setToast("Could not send the reset email");
+    }
   };
 
   const backgroundStyle = profile.background ? { backgroundImage: `url(${profile.background})` } : undefined;
