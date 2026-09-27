@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { getFirebaseAuth } from "@/lib/firebase";
 import {
   Bell,
   Check,
@@ -337,11 +338,11 @@ function AccountPage() {
           {panel === "audio" && <LanguagePicker value={profile.audio} onSelect={(audio) => { updateProfile({ audio }, "Audio language updated"); setPanel(null); }} />}
           {panel === "subtitles" && <LanguagePicker value={profile.subtitles} onSelect={(subtitles) => { updateProfile({ subtitles }, "Subtitle language updated"); setPanel(null); }} />}
           {panel === "notifications" && <div className="panel-list"><ToggleRow label="New episodes" checked={profile.newEpisodes} onChange={() => updateProfile({ newEpisodes: !profile.newEpisodes })} /><ToggleRow label="Recommendations" checked={profile.recommendations} onChange={() => updateProfile({ recommendations: !profile.recommendations })} /><p className="panel-note">Notification preferences are saved on this device.</p></div>}
-          {panel === "email" && <ConnectionPanel icon={<Mail />} title={profile.email || "No email connected"} text="Your email will appear here after you connect the sign-up and sign-in page." />}
-          {panel === "password" && <ConnectionPanel icon={<LockKeyhole />} title="Password not connected" text="Password changes and recovery will be enabled when the registration flow is connected." />}
+          {panel === "email" && <ConnectionPanel icon={<Mail />} title={profile.email || "No email"} text="This is the email linked to your PlayNime account." />}
+          {panel === "password" && <div className="connection-panel"><span><LockKeyhole /></span><h2>Change password</h2><p>We will send a secure link to {profile.email} so you can set a new password. Google accounts manage the password in Google.</p><button className="primary-account-button" type="button" onClick={resetPassword}>Send reset link</button></div>}
           {panel === "privacy" && <PrivacyPanel />}
           {panel === "help" && <HelpPanel />}
-          {panel === "terms" && <LogoutConfirm onCancel={() => setPanel(null)} onConfirm={logOut} />}
+          {panel === "terms" && <LogoutConfirm onCancel={() => setPanel(null)} onConfirm={() => void logOut()} />}
         </Panel>
       )}
       {toast && <div className="account-toast" role="status">{toast}</div>}
@@ -391,7 +392,7 @@ function ArtworkPicker({ mode, choices, selected, loading, error, hasMore, onMor
 }
 
 function ConnectionPanel({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
-  return <div className="connection-panel"><span>{icon}</span><h2>{title}</h2><p>{text}</p><div className="connection-status"><i /> Waiting for registration connection</div></div>;
+  return <div className="connection-panel"><span>{icon}</span><h2>{title}</h2><p>{text}</p><div className="connection-status"><i /> Connected</div></div>;
 }
 
 function PrivacyPanel() {
@@ -399,11 +400,11 @@ function PrivacyPanel() {
 }
 
 function HelpPanel() {
-  return <div className="help-panel"><p className="panel-note">Find quick answers for the Account page.</p><details><summary>My avatar or background does not load</summary><p>Check your connection and tap Load more anime. Images come from the anime catalog and need internet access.</p></details><details><summary>How do I change my profile?</summary><p>Open Edit Profile to change your name. Tap the avatar or pencil button to choose profile artwork.</p></details><details><summary>Where is my email?</summary><p>Your email will appear after the registration page is connected to Account.</p></details><details><summary>What does Log Out do now?</summary><p>It removes the local profile and preferences from this device. Real account sign-out will be connected with registration.</p></details></div>;
+  return <div className="help-panel"><p className="panel-note">Find quick answers for the Account page.</p><details><summary>My avatar or background does not load</summary><p>Check your connection and tap Load more anime. Images come from the anime catalog and need internet access.</p></details><details><summary>How do I change my profile?</summary><p>Open Edit Profile to change your name. Tap the avatar or pencil button to choose profile artwork.</p></details><details><summary>Where is my email?</summary><p>Open Email in Account to see the address linked to your account.</p></details><details><summary>What does Log Out do now?</summary><p>It signs you out and takes you back to the welcome screen.</p></details></div>;
 }
 
 function LogoutConfirm({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
-  return <div className="logout-confirm"><span><LogOut /></span><h2>Log out of this profile?</h2><p>This removes the current local profile, avatar, background and preferences from this device.</p><button className="danger-account-button" type="button" onClick={onConfirm}>Log Out</button><button className="secondary-account-button" type="button" onClick={onCancel}>Cancel</button></div>;
+  return <div className="logout-confirm"><span><LogOut /></span><h2>Log out of this profile?</h2><p>You will be signed out of your PlayNime account on this device.</p><button className="danger-account-button" type="button" onClick={onConfirm}>Log Out</button><button className="secondary-account-button" type="button" onClick={onCancel}>Cancel</button></div>;
 }
 
 function BottomNavigation({ onUnavailable }: { onUnavailable: () => void }) {
