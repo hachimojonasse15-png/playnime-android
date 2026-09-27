@@ -302,8 +302,8 @@ function AccountPage() {
               <button className="primary-account-button" type="button" onClick={saveEdit}>Save Profile</button>
             </div>
           )}
-          {panel === "avatar" && <ArtworkPicker mode="avatar" choices={choices} selected={profile.avatar} loading={loadingChoices} error={choiceError} hasMore={hasMore} onMore={loadChoices} onSelect={(avatar) => updateProfile({ avatar }, "Avatar updated")} />}
-          {panel === "background" && <ArtworkPicker mode="background" choices={choices} selected={profile.background} loading={loadingChoices} error={choiceError} hasMore={hasMore} onMore={loadChoices} onSelect={(background) => updateProfile({ background }, "Background updated")} />}
+          {panel === "avatar" && <ArtworkPicker mode="avatar" choices={choices} selected={profile.avatar} loading={loadingChoices} error={choiceError} hasMore={hasMore} onMore={loadChoices} onSelect={(avatar) => { updateProfile({ avatar }, "Avatar updated"); setPanel(null); }} />}
+          {panel === "background" && <ArtworkPicker mode="background" choices={choices} selected={profile.background} loading={loadingChoices} error={choiceError} hasMore={hasMore} onMore={loadChoices} onSelect={(background) => { updateProfile({ background }, "Background updated"); setPanel(null); }} />}
           {panel === "audio" && <LanguagePicker value={profile.audio} onSelect={(audio) => { updateProfile({ audio }, "Audio language updated"); setPanel(null); }} />}
           {panel === "subtitles" && <LanguagePicker value={profile.subtitles} onSelect={(subtitles) => { updateProfile({ subtitles }, "Subtitle language updated"); setPanel(null); }} />}
           {panel === "notifications" && <div className="panel-list"><ToggleRow label="New episodes" checked={profile.newEpisodes} onChange={() => updateProfile({ newEpisodes: !profile.newEpisodes })} /><ToggleRow label="Recommendations" checked={profile.recommendations} onChange={() => updateProfile({ recommendations: !profile.recommendations })} /><p className="panel-note">Notification preferences are saved on this device.</p></div>}
