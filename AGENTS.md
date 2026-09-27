@@ -9,5 +9,5 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the account profile and viewing preferences in browser storage until the planned authentication flow is supplied, so the current UI remains usable without inventing an incompatible account backend.
+- Account sign-in uses the user's Firebase project (email/password + Google) via src/lib/firebase.ts, loaded lazily client-side; viewing preferences stay in browser storage.
 - Source account avatar and background choices live from AniList rather than maintaining a small hardcoded asset list, so the selection stays broad and high quality.
