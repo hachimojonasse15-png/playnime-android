@@ -246,14 +246,17 @@ function AccountPage() {
   };
 
   const resetPassword = async () => {
-    if (!profile.email) return;
     try {
       const auth = await getFirebaseAuth();
+      const email = auth.currentUser?.email ?? profile.email;
+      if (!email) { setToast("No email linked to this account"); return; }
       const { sendPasswordResetEmail } = await import("firebase/auth");
-      await sendPasswordResetEmail(auth, profile.email);
-      setToast("Reset link sent to your email");
-    } catch {
-      setToast("Could not send the reset email");
+      auth.useDeviceLanguage();
+      await sendPasswordResetEmail(auth, email, { url: `${window.location.origin}/login` });
+      setToast(`Link sent to ${email}. Check Spam too.`);
+    } catch (err) {
+      const code = (err as { code?: string }).code ?? "";
+      setToast(code === "auth/unauthorized-continue-uri" ? "Add this site to Firebase Authorized domains" : code === "auth/too-many-requests" ? "Too many tries. Wait a few minutes." : `Could not send: ${code || "unknown error"}`);
     }
   };
 
