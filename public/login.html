@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login — PlayNime</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}body{background:#0d0b14;color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px}.box{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px}h1{font-size:30px;margin-bottom:18px}.logo{text-align:center;font-size:34px;font-weight:800;margin-bottom:20px}.logo span{color:#a855f7}.btn{display:flex;justify-content:center;align-items:center;gap:10px;height:50px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:2px solid #a855f7;background:none;color:#fff;width:100%}.fill{background:#a855f7}.google{background:#fff;color:#222;border-color:#fff}.or{text-align:center;color:#888}input{width:100%;height:50px;border-radius:12px;border:1px solid #333;background:#17141f;color:#fff;padding:0 14px;font-size:15px}.back{position:fixed;top:16px;left:16px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}.msg{min-height:20px;text-align:center;color:#a3e635}.msg.err{color:#f87171}.link{color:#a855f7;text-align:center;background:none;border:0;cursor:pointer}</style></head><body>
+<button class="back" onclick="history.length>1?history.back():location.href='welcome.html'">←</button>
+<form class="box" id="form">
+<h1>Hello again!</h1>
+<input type="email" id="email" placeholder="E-mail" required>
+<input type="password" id="password" placeholder="Password" required minlength="6">
+<button class="btn" type="submit" id="btn">Login</button>
+<button class="link" type="button" id="forgot">Forgot password?</button>
+<p class="msg" id="msg"></p>
+</form>
+<script type="module">
+import { auth, saveUser, errMsg } from "./firebase-config.js";
+import { signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const msg = document.getElementById("msg"), btn = document.getElementById("btn");
+const show = (t, err) => { msg.textContent = t; msg.className = "msg" + (err ? " err" : ""); };
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault(); btn.disabled = true; show("Logging in...");
+  try {
+    const r = await signInWithEmailAndPassword(auth, email.value.trim(), password.value);
+    saveUser(r.user); show("Login successful!");
+    setTimeout(() => location.replace("account.html"), 500);
+  } catch (err) { show(errMsg(err.code), true); btn.disabled = false; }
+};
+document.getElementById("forgot").onclick = async () => {
+  if (!email.value.trim()) return show("Write your email first.", true);
+  try { auth.useDeviceLanguage(); await sendPasswordResetEmail(auth, email.value.trim()); show("Reset link sent. Check Spam too."); }
+  catch (err) { show(errMsg(err.code), true); }
+};
+</script></body></html>
