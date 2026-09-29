@@ -411,5 +411,5 @@ function LogoutConfirm({ onCancel, onConfirm }: { onCancel: () => void; onConfir
 }
 
 function BottomNavigation({ onUnavailable }: { onUnavailable: () => void }) {
-  return <nav className="bottom-nav" aria-label="Primary navigation"><button type="button" onClick={onUnavailable}><Home /><span>Home</span></button><button type="button" onClick={onUnavailable}><Library /><span>My Lists</span></button><Link to="/"><Compass /><span>Browse</span></Link><Link className="is-active" to="/account"><UserRound /><span>Account</span></Link></nav>;
+  return <nav className="bottom-nav" aria-label="Primary navigation"><a href="/home.html"><Home /><span>Home</span></a><button type="button" onClick={onUnavailable}><Library /><span>My Lists</span></button><Link to="/"><Compass /><span>Browse</span></Link><Link className="is-active" to="/account"><UserRound /><span>Account</span></Link></nav>;
 }

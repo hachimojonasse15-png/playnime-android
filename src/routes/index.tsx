@@ -363,7 +363,7 @@ function BrowsePage() {
       </div>
 
       <nav className="bottom-nav" aria-label="Primary navigation">
-        <button type="button"><Home aria-hidden="true" /><span>Home</span></button>
+        <a href="/home.html"><Home aria-hidden="true" /><span>Home</span></a>
         <button type="button"><Library aria-hidden="true" /><span>My Lists</span></button>
         <button className="is-active" type="button"><Compass aria-hidden="true" /><span>Browse</span></button>
         <Link to="/account"><UserRound aria-hidden="true" /><span>Account</span></Link>
