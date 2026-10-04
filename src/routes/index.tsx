@@ -1,8 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Compass,
-  Home,
-  Library,
   Play,
   Search,
   UserRound,
@@ -10,6 +7,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getEnglishAnimeLogos } from "@/lib/anime-logos.functions";
+import { BottomNavigation } from "@/components/BottomNavigation";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -362,12 +360,7 @@ function BrowsePage() {
         {loading && <div className="loading-spinner" />}
       </div>
 
-      <nav className="bottom-nav" aria-label="Primary navigation">
-        <a href="/home.html"><Home aria-hidden="true" /><span>Home</span></a>
-        <button type="button"><Library aria-hidden="true" /><span>My Lists</span></button>
-        <button className="is-active" type="button"><Compass aria-hidden="true" /><span>Browse</span></button>
-        <Link to="/account"><UserRound aria-hidden="true" /><span>Account</span></Link>
-      </nav>
+      <BottomNavigation active="browse" />
     </main>
   );
 }

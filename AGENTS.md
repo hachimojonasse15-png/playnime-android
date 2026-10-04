@@ -12,3 +12,5 @@
 - Account sign-in uses the user's Firebase project (email/password + Google) via src/lib/firebase.ts, loaded lazily client-side; viewing preferences stay in browser storage.
 - Source account avatar and background choices live from AniList rather than maintaining a small hardcoded asset list, so the selection stays broad and high quality.
 - Home catalog updates are cached for the next visit and never repaint an already-visible carousel; media, English logos, and text are prepared before reveal to prevent visible swaps.
+- Browse and Account share BottomNavigation, matching the static Home bar; keep its icon shapes and semantic navigation tokens aligned to prevent visual drift.
+- Home assigns each media identity to only one section and retains prepared image objects for the document lifetime; reveal complete rows independently to avoid blocking opening on offscreen media.

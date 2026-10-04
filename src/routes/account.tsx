@@ -1,14 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { getFirebaseAuth } from "@/lib/firebase";
+import { BottomNavigation } from "@/components/BottomNavigation";
 import {
   Bell,
   Check,
   ChevronLeft,
   ChevronRight,
   CircleHelp,
-  Compass,
-  Home,
-  Library,
   LockKeyhole,
   LogOut,
   Mail,
@@ -319,7 +317,7 @@ function AccountPage() {
         <button type="button" onClick={() => setPanel("help")}>Support</button>
       </footer>
 
-      <BottomNavigation onUnavailable={() => setToast("This page will be added next")} />
+      <BottomNavigation active="account" avatar={profile.avatar} onLists={() => setToast("This page will be added next")} />
 
       {panel && (
         <Panel title={panelTitle(panel)} onClose={() => setPanel(null)} action={panel === "edit" ? <button className="panel-action" onClick={saveEdit}>Save</button> : undefined}>
@@ -408,8 +406,4 @@ function HelpPanel() {
 
 function LogoutConfirm({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
   return <div className="logout-confirm"><span><LogOut /></span><h2>Log out of this profile?</h2><p>You will be signed out of your PlayNime account on this device.</p><button className="danger-account-button" type="button" onClick={onConfirm}>Log Out</button><button className="secondary-account-button" type="button" onClick={onCancel}>Cancel</button></div>;
-}
-
-function BottomNavigation({ onUnavailable }: { onUnavailable: () => void }) {
-  return <nav className="bottom-nav" aria-label="Primary navigation"><a href="/home.html"><Home /><span>Home</span></a><button type="button" onClick={onUnavailable}><Library /><span>My Lists</span></button><Link to="/"><Compass /><span>Browse</span></Link><Link className="is-active" to="/account"><UserRound /><span>Account</span></Link></nav>;
 }

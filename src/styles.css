@@ -63,6 +63,12 @@
 }
 
 :root {
+  --navigation-background: #0b0b0b;
+  --navigation-border: #1c1c1c;
+  --navigation-muted: #8a8a8a;
+  --navigation-active: #ffffff;
+  --avatar-background: #444444;
+  --avatar-person: #dddddd;
   --radius: 0.5rem;
   --background: oklch(0.115 0.006 285);
   --foreground: oklch(0.97 0.005 285);
@@ -276,8 +282,8 @@
     display: grid;
     height: 4rem;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--color-border);
-    background: var(--color-background);
+    border-top: 1px solid var(--navigation-border);
+    background: var(--navigation-background);
   }
 
   .bottom-nav button,
@@ -287,15 +293,21 @@
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    color: var(--color-muted-foreground);
+    color: var(--navigation-muted);
     font-size: 0.625rem;
     font-weight: 600;
     text-decoration: none;
   }
 
   .bottom-nav button.is-active,
-  .bottom-nav a.is-active { color: var(--color-foreground); }
-  .bottom-nav svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.8; }
+  .bottom-nav a.is-active { color: var(--navigation-active); }
+  .bottom-nav svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .bottom-nav .nav-control { height: 100%; padding: 0; border-radius: 0; background: transparent; }
+  .bottom-nav .nav-avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 0; opacity: .5; filter: grayscale(.25); }
+  .bottom-nav svg.nav-avatar-default { fill: var(--avatar-background); stroke: none; }
+  .bottom-nav .avatar-person { fill: var(--avatar-person); }
+  .bottom-nav a:active { color: var(--navigation-active); }
+  .bottom-nav a:active .nav-avatar { opacity: 1; filter: none; }
 
   .account-page { min-height: 100vh; padding-bottom: 6.5rem; background: var(--color-background); color: var(--color-foreground); }
   .account-topbar { position: sticky; top: 0; z-index: 40; display: flex; height: 3.5rem; align-items: center; padding: 0 1rem; border-bottom: 1px solid var(--color-border); background: color-mix(in oklch, var(--color-background) 94%, transparent); backdrop-filter: blur(1rem); }
