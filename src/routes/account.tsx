@@ -164,6 +164,7 @@ function AccountPage() {
           username: saved.username !== defaultProfile.username ? saved.username : (user.displayName ?? user.email?.split("@")[0] ?? saved.username).replace(/\s+/g, "").slice(0, 18),
           avatar: saved.avatar || user.photoURL || "",
         };
+        window.localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
         setProfile(next);
         setReady(true);
       });
