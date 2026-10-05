@@ -27,7 +27,7 @@ export function BottomNavigation({ active, avatar, onLists }: Props) {
       <a href="/home.html" className={active === "home" ? "is-active" : ""} aria-current={active === "home" ? "page" : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></svg><span>Home</span>
       </a>
-      <Button variant="ghost" className="nav-control" onClick={onLists} aria-label="My Lists">
+      <Button variant="ghost" className="nav-control h-full flex-col gap-1 rounded-none p-0 text-[0.625rem] font-semibold [&_svg]:size-5" onClick={onLists} aria-label="My Lists">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10c.8 0 1.5.7 1.5 1.5v16l-6.5-3.2L5.5 21V5c0-.8.7-1.5 1.5-1.5z" /></svg><span>My Lists</span>
       </Button>
       <Link to="/" className={active === "browse" ? "is-active" : ""} aria-current={active === "browse" ? "page" : undefined}>
