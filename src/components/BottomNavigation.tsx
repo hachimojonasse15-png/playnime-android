@@ -7,10 +7,19 @@ type Props = { active: "home" | "browse" | "account"; avatar?: string; onLists?:
 export function BottomNavigation({ active, avatar, onLists }: Props) {
   const [storedAvatar, setStoredAvatar] = useState("");
   useEffect(() => {
-    try {
-      const profile = JSON.parse(localStorage.getItem("playnime_profile") || "{}");
-      setStoredAvatar(typeof profile.avatar === "string" ? profile.avatar : "");
-    } catch { /* An empty profile uses the default avatar. */ }
+    const syncAvatar = () => {
+      try {
+        const profile = JSON.parse(localStorage.getItem("playnime_profile") || "{}");
+        setStoredAvatar(typeof profile.avatar === "string" ? profile.avatar : "");
+      } catch { setStoredAvatar(""); }
+    };
+    syncAvatar();
+    window.addEventListener("storage", syncAvatar);
+    window.addEventListener("pageshow", syncAvatar);
+    return () => {
+      window.removeEventListener("storage", syncAvatar);
+      window.removeEventListener("pageshow", syncAvatar);
+    };
   }, []);
   const photo = avatar ?? storedAvatar;
   return (
