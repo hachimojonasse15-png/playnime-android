@@ -1,15 +1,23 @@
 import { createServerFn } from "@tanstack/react-start";
 
+const TMDB_API = "https://api.themoviedb.org/3";
+const TMDB_KEY = "8265bd1679663a7ea12ac168da84d2e8";
+const TMDB_IMAGE = "https://image.tmdb.org/t/p/w500";
+
 type AniZipMapping = {
   mappings?: { themoviedb_id?: string | number | null };
 };
 
-function findFirstEnglishLogo(html: string) {
-  const matches = html.matchAll(
-    /https:\/\/(?:image|media)\.themoviedb\.org\/t\/p\/(?:original|w500)\/([a-zA-Z0-9]+\.png)/g,
-  );
-  const first = matches.next().value?.[1];
-  return first ? `https://image.tmdb.org/t/p/original/${first}` : null;
+type TmdbImages = {
+  logos?: { file_path?: string; iso_639_1?: string | null }[];
+};
+
+function pickEnglishLogo(logos: TmdbImages["logos"]) {
+  if (!Array.isArray(logos) || logos.length === 0) return null;
+  const english = logos.find((logo) => logo.iso_639_1 === "en" && logo.file_path);
+  const neutral = logos.find((logo) => !logo.iso_639_1 && logo.file_path);
+  const chosen = english ?? neutral;
+  return chosen?.file_path ? `${TMDB_IMAGE}${chosen.file_path}` : null;
 }
 
 async function findLogo(anilistId: number) {
@@ -22,12 +30,12 @@ async function findLogo(anilistId: number) {
     const tmdbId = mapping.mappings?.themoviedb_id;
     if (!tmdbId) return null;
 
-    const galleryResponse = await fetch(
-      `https://www.themoviedb.org/tv/${tmdbId}/images/logos?image_language=en`,
-      { headers: { "User-Agent": "Mozilla/5.0 (compatible; PlayNime/1.0)" } },
+    const imagesResponse = await fetch(
+      `${TMDB_API}/tv/${tmdbId}/images?api_key=${TMDB_KEY}&include_image_language=en,null`,
     );
-    if (!galleryResponse.ok) return null;
-    return findFirstEnglishLogo(await galleryResponse.text());
+    if (!imagesResponse.ok) return null;
+    const images = (await imagesResponse.json()) as TmdbImages;
+    return pickEnglishLogo(images.logos);
   } catch {
     return null;
   }
