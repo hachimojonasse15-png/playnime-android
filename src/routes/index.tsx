@@ -1,9 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Play,
-  Search,
-  UserRound,
-} from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getEnglishAnimeLogos } from "@/lib/anime-logos.functions";
@@ -284,13 +280,6 @@ function BrowsePage() {
             <Play className="h-4 w-4 fill-current" aria-hidden="true" />
           </div>
           <span className="text-base font-extrabold">PlayNime</span>
-          <div className="flex-1" />
-          <button className="icon-button" type="button" aria-label="Search">
-            <Search aria-hidden="true" />
-          </button>
-          <Link className="icon-button" to="/account" aria-label="Account">
-            <UserRound aria-hidden="true" />
-          </Link>
         </header>
 
         <div className="flex gap-6 px-4" aria-label="Browse category">
