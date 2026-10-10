@@ -16,3 +16,4 @@
 - Persist the resolved Firebase profile in the shared browser profile record; navigation and the static Home refresh avatars on storage and page restoration events.
 - Browse and Account share BottomNavigation, matching the static Home bar; keep its icon shapes and semantic navigation tokens aligned to prevent visual drift.
 - Home assigns each media identity to only one section and retains prepared image objects for the document lifetime; reveal complete rows independently to avoid blocking opening on offscreen media.
+- Home prefers AniList extraLarge covers and versions rendered snapshots when image selection or carousel markup changes, so saved visits cannot restore obsolete low-resolution media or layouts.
