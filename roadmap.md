@@ -8,4 +8,7 @@
 - [x] Corrigir Home vazia e recuperação quando o catálogo falha
 - [x] Alinhar My Lists com os outros ícones em Browse e Account
 - [x] Sincronizar foto do perfil na navegação e no topo da Home
-- [ ] Verificar seleção real da foto em Account com sessão Firebase (bloqueado: sessão autenticada indisponível e créditos esgotados)
+- [ ] Verificar seleção real da foto em Account com sessão Firebase (bloqueado: sessão autenticada indisponível)
+- [x] Manter avatar nítido nas três páginas (estilos partilhados; Home e Browse verificados, sessão Account pendente acima)
+- [x] Mudar carrossel para imagem com logo e texto abaixo
+- [x] Melhorar resolução das imagens das secções e verificar no navegador
