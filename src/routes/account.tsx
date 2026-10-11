@@ -318,7 +318,7 @@ function AccountPage() {
         <button type="button" onClick={() => setPanel("help")}>Support</button>
       </footer>
 
-      <BottomNavigation active="account" avatar={profile.avatar} onLists={() => setToast("This page will be added next")} />
+      <BottomNavigation active="account" avatar={profile.avatar} />
 
       {panel && (
         <Panel title={panelTitle(panel)} onClose={() => setPanel(null)} action={panel === "edit" ? <button className="panel-action" onClick={saveEdit}>Save</button> : undefined}>
