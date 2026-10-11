@@ -209,10 +209,25 @@ async function fetchAnimePage(
   };
 }
 
+const CACHE_KEY = "playnime_browse_v1";
+
+function readCache(): Anime[] {
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as { items?: Anime[] };
+    return Array.isArray(parsed.items)
+      ? parsed.items.filter((item) => item?.id && item?.logoUrl)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 function BrowsePage() {
   const [tab, setTab] = useState<BrowseTab>("year");
   const [sort, setSort] = useState<SortMode>("popular");
-  const [anime, setAnime] = useState<Anime[]>([]);
+  const [anime, setAnime] = useState<Anime[]>(() => readCache());
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
