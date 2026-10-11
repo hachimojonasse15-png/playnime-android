@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 
-type Props = { active: "home" | "browse" | "account"; avatar?: string; onLists?: () => void };
+type Props = { active: "home" | "lists" | "browse" | "account"; avatar?: string; onLists?: () => void };
 
 export function BottomNavigation({ active, avatar, onLists }: Props) {
   const [storedAvatar, setStoredAvatar] = useState("");
@@ -27,9 +26,9 @@ export function BottomNavigation({ active, avatar, onLists }: Props) {
       <a href="/home.html" className={active === "home" ? "is-active" : ""} aria-current={active === "home" ? "page" : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></svg><span>Home</span>
       </a>
-      <Button variant="ghost" className="nav-control h-full flex-col gap-1 rounded-none p-0 text-[0.625rem] font-semibold [&_svg]:size-5" onClick={onLists} aria-label="My Lists">
+      <Link to="/mylists" className={active === "lists" ? "is-active" : ""} aria-current={active === "lists" ? "page" : undefined} onClick={onLists}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10c.8 0 1.5.7 1.5 1.5v16l-6.5-3.2L5.5 21V5c0-.8.7-1.5 1.5-1.5z" /></svg><span>My Lists</span>
-      </Button>
+      </Link>
       <Link to="/" className={active === "browse" ? "is-active" : ""} aria-current={active === "browse" ? "page" : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg><span>Browse</span>
       </Link>
