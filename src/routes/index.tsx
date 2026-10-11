@@ -245,9 +245,11 @@ function BrowsePage() {
         const result = await fetchAnimePage(nextPage, tab, sort);
         if (currentRequest !== requestId.current) return;
         const filtered = result.media.filter((item) => isAllowedAnime(item, tab));
-        const logoMap = await fetchEnglishLogos({
-          data: { ids: filtered.map((item) => item.id) },
-        });
+        const ids = filtered.map((item) => item.id);
+        let logoMap = await fetchEnglishLogos({ data: { ids } });
+        if (filtered.length > 0 && Object.keys(logoMap).length === 0) {
+          logoMap = await fetchEnglishLogos({ data: { ids } });
+        }
         const withLogos = filtered.flatMap((item) => {
           const logoUrl = logoMap[String(item.id)];
           return logoUrl ? [{ ...item, logoUrl }] : [];
@@ -255,7 +257,20 @@ function BrowsePage() {
         if (currentRequest !== requestId.current) return;
         setAnime((current) => {
           const source = reset ? withLogos : [...current, ...withLogos];
-          return Array.from(new Map(source.map((item) => [item.id, item])).values());
+          const merged = Array.from(
+            new Map(source.map((item) => [item.id, item])).values(),
+          );
+          if (merged.length > 0) {
+            try {
+              sessionStorage.setItem(
+                CACHE_KEY,
+                JSON.stringify({ items: merged.slice(0, 120) }),
+              );
+            } catch {
+              /* cache cheio */
+            }
+          }
+          return merged;
         });
         setHasMore(result.pageInfo.hasNextPage);
         setPage(nextPage + 1);
