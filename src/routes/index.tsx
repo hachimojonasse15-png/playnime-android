@@ -256,6 +256,9 @@ function BrowsePage() {
         });
         if (currentRequest !== requestId.current) return;
         setAnime((current) => {
+          if (reset && withLogos.length === 0 && current.length > 0) {
+            return current;
+          }
           const source = reset ? withLogos : [...current, ...withLogos];
           const merged = Array.from(
             new Map(source.map((item) => [item.id, item])).values(),
