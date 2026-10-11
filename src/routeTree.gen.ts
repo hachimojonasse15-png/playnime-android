@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MylistsRouteImport } from './routes/mylists'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 
@@ -30,6 +31,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MylistsRoute = MylistsRouteImport.update({
+  id: '/mylists',
+  path: '/mylists',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/login': typeof LoginRoute
+  '/mylists': typeof MylistsRoute
   '/register': typeof RegisterRoute
   '/welcome': typeof WelcomeRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/login': typeof LoginRoute
+  '/mylists': typeof MylistsRoute
   '/register': typeof RegisterRoute
   '/welcome': typeof WelcomeRoute
 }
@@ -60,21 +68,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/login': typeof LoginRoute
+  '/mylists': typeof MylistsRoute
   '/register': typeof RegisterRoute
   '/welcome': typeof WelcomeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/account' | '/login' | '/register' | '/welcome'
+  fullPaths: '/' | '/account' | '/login' | '/mylists' | '/register' | '/welcome'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/account' | '/login' | '/register' | '/welcome'
-  id: '__root__' | '/' | '/account' | '/login' | '/register' | '/welcome'
+  to: '/' | '/account' | '/login' | '/mylists' | '/register' | '/welcome'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/login'
+    | '/mylists'
+    | '/register'
+    | '/welcome'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   LoginRoute: typeof LoginRoute
+  MylistsRoute: typeof MylistsRoute
   RegisterRoute: typeof RegisterRoute
   WelcomeRoute: typeof WelcomeRoute
 }
@@ -102,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mylists': {
+      id: '/mylists'
+      path: '/mylists'
+      fullPath: '/mylists'
+      preLoaderRoute: typeof MylistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -123,6 +147,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   LoginRoute: LoginRoute,
+  MylistsRoute: MylistsRoute,
   RegisterRoute: RegisterRoute,
   WelcomeRoute: WelcomeRoute,
 }
