@@ -284,10 +284,6 @@ function BrowsePage() {
   );
 
   useEffect(() => {
-    setAnime((current) => {
-      if (current.length === 0) return current;
-      return current;
-    });
     setPage(1);
     setHasMore(true);
     void load(1, true);
