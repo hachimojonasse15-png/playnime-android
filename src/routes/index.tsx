@@ -209,10 +209,25 @@ async function fetchAnimePage(
   };
 }
 
+const CACHE_KEY = "playnime_browse_v1";
+
+function readCache(): Anime[] {
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as { items?: Anime[] };
+    return Array.isArray(parsed.items)
+      ? parsed.items.filter((item) => item?.id && item?.logoUrl)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 function BrowsePage() {
   const [tab, setTab] = useState<BrowseTab>("year");
   const [sort, setSort] = useState<SortMode>("popular");
-  const [anime, setAnime] = useState<Anime[]>([]);
+  const [anime, setAnime] = useState<Anime[]>(() => readCache());
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -230,17 +245,35 @@ function BrowsePage() {
         const result = await fetchAnimePage(nextPage, tab, sort);
         if (currentRequest !== requestId.current) return;
         const filtered = result.media.filter((item) => isAllowedAnime(item, tab));
-        const logoMap = await fetchEnglishLogos({
-          data: { ids: filtered.map((item) => item.id) },
-        });
+        const ids = filtered.map((item) => item.id);
+        let logoMap = await fetchEnglishLogos({ data: { ids } });
+        if (filtered.length > 0 && Object.keys(logoMap).length === 0) {
+          logoMap = await fetchEnglishLogos({ data: { ids } });
+        }
         const withLogos = filtered.flatMap((item) => {
           const logoUrl = logoMap[String(item.id)];
           return logoUrl ? [{ ...item, logoUrl }] : [];
         });
         if (currentRequest !== requestId.current) return;
         setAnime((current) => {
+          if (reset && withLogos.length === 0 && current.length > 0) {
+            return current;
+          }
           const source = reset ? withLogos : [...current, ...withLogos];
-          return Array.from(new Map(source.map((item) => [item.id, item])).values());
+          const merged = Array.from(
+            new Map(source.map((item) => [item.id, item])).values(),
+          );
+          if (merged.length > 0) {
+            try {
+              sessionStorage.setItem(
+                CACHE_KEY,
+                JSON.stringify({ items: merged.slice(0, 120) }),
+              );
+            } catch {
+              /* cache cheio */
+            }
+          }
+          return merged;
         });
         setHasMore(result.pageInfo.hasNextPage);
         setPage(nextPage + 1);
@@ -254,7 +287,6 @@ function BrowsePage() {
   );
 
   useEffect(() => {
-    setAnime([]);
     setPage(1);
     setHasMore(true);
     void load(1, true);
