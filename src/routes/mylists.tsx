@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useState } from "react";
 import { BottomNavigation } from "@/components/BottomNavigation";
-import { getEnglishAnimeLogos } from "@/lib/anime-logos.functions";
 
 export const Route = createFileRoute("/mylists")({
   head: () => ({
@@ -40,34 +38,11 @@ function MyLists() {
   const [lists, setLists] = useState<Lists>(emptyLists);
   const [tab, setTab] = useState<ListKey>("watchlist");
   const [sort, setSort] = useState<"recent" | "az">("recent");
-  const [picks, setPicks] = useState<Item[]>([]);
   const [sheet, setSheet] = useState<Item | null>(null);
   const [toast, setToast] = useState("");
-  const fetchLogos = useServerFn(getEnglishAnimeLogos);
 
   useEffect(() => { setLists(readLists()); }, []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 1800); return () => clearTimeout(t); }, [toast]);
-
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const cached = JSON.parse(sessionStorage.getItem("playnime_lists_picks") || "null");
-        if (Array.isArray(cached) && cached.length) { setPicks(cached); return; }
-        const q = `query{Page(perPage:40){media(type:ANIME,sort:TRENDING_DESC,isAdult:false,countryOfOrigin:"JP",format_in:[TV,ONA]){id episodes averageScore title{english romaji} coverImage{extraLarge large} bannerImage genres tags{name}}}}`;
-        const r = await fetch("https://graphql.anilist.co", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: q }) });
-        const j = await r.json();
-        const media = (j?.data?.Page?.media || []).filter((m: any) => !BLOCK.test(`${m.title.english} ${m.title.romaji}`) && !m.tags?.some((t: any) => /kids|chibi|ecchi/i.test(t.name)));
-        const logos = await fetchLogos({ data: { ids: media.slice(0, 30).map((m: any) => m.id) } });
-        const out: Item[] = media.flatMap((m: any) => logos[String(m.id)] ? [{ id: m.id, title: m.title.english || m.title.romaji, cover: m.coverImage.extraLarge || m.coverImage.large, banner: m.bannerImage, logo: logos[String(m.id)], episodes: m.episodes, score: m.averageScore, added: 0 }] : []).slice(0, 12);
-        await Promise.all(out.flatMap((i) => [i.cover, i.logo]).map((src) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; })));
-        if (!alive) return;
-        setPicks(out);
-        sessionStorage.setItem("playnime_lists_picks", JSON.stringify(out));
-      } catch { /* suggestions are optional */ }
-    })();
-    return () => { alive = false; };
-  }, [fetchLogos]);
 
   const save = (next: Lists) => { setLists(next); localStorage.setItem(KEY, JSON.stringify(next)); };
   const inList = (id: number, k: ListKey) => lists[k].some((i) => i.id === id);
@@ -92,7 +67,6 @@ function MyLists() {
   }, [lists, tab, sort]);
   const total = new Set(Object.values(lists).flat().map((i) => i.id)).size;
   const hero = lists.watching[0] || lists.watchlist[0];
-  const suggestions = picks.filter((p) => !Object.values(lists).flat().some((i) => i.id === p.id));
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
@@ -142,23 +116,10 @@ function MyLists() {
             </div>
             <h2 className="mt-4 text-lg font-bold">Nothing in {label(tab)} yet</h2>
             <p className="mt-1 text-sm text-muted-foreground">{TABS.find((t) => t.key === tab)!.empty}</p>
+            <p className="mt-3 text-xs text-muted-foreground">Open any anime on Home and tap "Add to list" in its details.</p>
           </div>
         )}
 
-        {suggestions.length > 0 && (
-          <section className="mt-9">
-            <h2 className="text-lg font-extrabold">Add to your lists</h2>
-            <p className="text-xs text-muted-foreground">Trending now — tap + to save to {label(tab)}</p>
-            <div className="mt-3 grid grid-cols-3 gap-3">
-              {suggestions.slice(0, 9).map((p) => (
-                <div key={p.id} className="relative">
-                  <Card item={p} onClick={() => setSheet(p)} />
-                  <button aria-label={`Add ${p.title}`} onClick={() => toggle(p, tab)} className="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-primary text-lg font-bold leading-none text-primary-foreground shadow-lg">+</button>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
 
       {sheet && (
