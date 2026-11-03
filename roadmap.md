@@ -12,3 +12,6 @@
 - [x] Manter avatar nítido nas três páginas (estilos partilhados; Home e Browse verificados, sessão Account pendente acima)
 - [x] Mudar carrossel para imagem com logo e texto abaixo
 - [x] Melhorar resolução das imagens das secções e verificar no navegador
+- [x] Criar página de detalhes do anime (banner, capa, logo em inglês, sinopse em PT, nota, episódios, géneros)
+- [x] Botões Watchlist/Watching/Completed/Favorites nos detalhes a guardar em playnime_lists (My Lists já mostra)
+- [x] Corrigir botão "+ Minha Lista" da Home para abrir My Lists
