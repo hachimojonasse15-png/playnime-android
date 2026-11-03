@@ -201,11 +201,18 @@ function pintar(m,arte){
   else{
     var curto=raw.length>420;var visivel=curto?raw.slice(0,420).replace(/\s+\S*$/,"")+"…":raw;
     synEl.textContent=visivel;
+    var ptFull=null,ptVisivel=null;
+    function mostrar(full){
+      if(full){synEl.textContent=ptFull||raw;b.textContent="Ver menos"}
+      else{synEl.textContent=ptVisivel||visivel;b.textContent="Ver mais"}
+    }
     if(curto){
       var b=document.createElement("button");b.className="syn-more";b.textContent="Ver mais";
-      b.onclick=function(){var aberto=b.textContent==="Ver menos";synEl.textContent=aberto?visivel:(arteSinPT||raw);b.textContent=aberto?"Ver mais":"Ver menos"};
-      var alt=document.createElement("p");alt.style.display="none";alt.textContent="x";synEl.after(alt,b);
-      var arteSinPT=null;traduzir(raw).then(function(pt){if(pt&&pt!==raw){arteSinPT=pt;if(b.textContent==="Ver mais")return;synEl.textContent=pt}});
+      b.onclick=function(){mostrar(b.textContent==="Ver mais")};
+      synEl.after(b);
+      traduzir(raw).then(function(pt){if(pt&&pt!==raw){ptFull=pt;ptVisivel=pt.length>420?pt.slice(0,420).replace(/\s+\S*$/,"")+"…":pt;if(b.textContent==="Ver mais")synEl.textContent=ptVisivel}});
+    }else{
+      traduzir(raw).then(function(pt){if(pt&&pt!==raw)synEl.textContent=pt});
     }
   }
   if(logo){var bb=document.querySelector(".brand-box .brand");if(bb){var h=document.querySelector(".brand-box");if(h)bb.alt=IT.title}}
