@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>Detalhes — PlayNime</title>
+<meta name="description" content="Sinopse, géneros, nota e episódios do anime, e guarda-o nas tuas listas.">
+<meta property="og:title" content="Detalhes — PlayNime">
+<meta property="og:description" content="Sinopse, géneros, nota e episódios do anime, e guarda-o nas tuas listas.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#070707;--border:#292929;--p:#a855f7;--nav-bg:#0b0b0b;--nav-border:#1c1c1c;--nav-muted:#8a8a8a;--nav-active:#fff;--text:#f2f2f2;--muted:#9a9a9a;--card:#111;--art-surface:#0b0b0b}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:88px;-webkit-tap-highlight-color:transparent}
+.header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(7,7,7,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--nav-border)}
+.header .back{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
+.header .back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo-icon{width:96px;height:28px;background:linear-gradient(90deg,#a855f7,#7c3aed);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 28'%3E%3Ctext x='0' y='21' font-family='Arial' font-weight='900' font-size='20' fill='black'%3EPlayNime%3C/text%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 28'%3E%3Ctext x='0' y='21' font-family='Arial' font-weight='900' font-size='20' fill='black'%3EPlayNime%3C/text%3E%3C/svg%3E") no-repeat center/contain}
+main{max-width:720px;margin:0 auto}
+.loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:90px 20px;color:var(--muted);font-size:14px}
+.loader{width:36px;height:36px;border:3px solid #222;border-top-color:var(--p);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.erro{padding:70px 24px;text-align:center;color:var(--muted)}
+.erro strong{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
+.hero{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--art-surface)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,7,7,.1) 0%,rgba(7,7,7,.35) 55%,var(--bg) 100%)}
+.info{position:relative;padding:0 16px;margin-top:-58px}
+.top{display:flex;gap:14px;align-items:flex-end}
+.poster-wrap{position:relative;flex:0 0 112px;width:112px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid var(--border)}
+.poster-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-box{flex:1;min-width:0;padding-bottom:2px}
+.brand{max-width:100%;max-height:64px;object-fit:contain;display:block}
+.title{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.meta{margin-top:8px;font-size:12px;color:var(--muted);font-weight:600}
+.meta .age{display:inline-block;border:1px solid var(--border);border-radius:4px;padding:0 5px;font-size:10px;margin-right:6px}
+.meta .score{color:#facc15}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--border);background:var(--card);color:#cfcfcf;font-size:11px;font-weight:600;border-radius:999px;padding:6px 12px}
+.syn{margin-top:16px;font-size:14px;line-height:1.65;color:#c9c9c9;white-space:pre-line}
+.syn-more{background:none;border:0;color:var(--p);font-size:12px;font-weight:700;padding:6px 0;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:15px}
+.stat span{display:block;margin-top:2px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.section{padding:22px 16px 8px}
+.section h2{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 0}
+.list-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 10px;font-size:13px;font-weight:700;background:var(--card);color:var(--text);border:1px solid var(--border);cursor:pointer;transition:transform .12s ease,background .2s}
+.list-btn:active{transform:scale(.97)}
+.list-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.list-btn.on{background:var(--p);border-color:var(--p);color:#fff}
+.toast{position:fixed;left:0;right:0;bottom:84px;z-index:1200;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.toast span{background:#fff;color:#070707;font-size:13px;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.bottom-nav{position:fixed;z-index:1000;left:0;right:0;bottom:0;height:64px;display:grid;grid-template-columns:repeat(4,1fr);border:0;border-top:1px solid var(--nav-border);border-radius:0;background:var(--nav-bg)}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--nav-muted);text-decoration:none;font-size:10px;font-weight:600}
+.nav-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:var(--nav-active)}
+.nav-item.active svg{stroke:#fff;fill:none}
+.nav-item:active{color:#fff}
+.nav-item:active svg{stroke:#fff;fill:none}
+.nav-item .header-avatar{width:22px;height:22px;border:0;opacity:1;filter:none;border-radius:50%;object-fit:cover}
+@media(min-width:700px){.hero{border-radius:0 0 18px 18px}.info{padding:0 24px}.section,.lists{padding-left:24px;padding-right:24px}}
+@media(prefers-reduced-motion:reduce){.loader{animation:none}}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="back" href="javascript:history.length>1?history.back():location.href='home.html'">
+<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>Voltar
+</a>
+<div class="logo"><div class="logo-icon" aria-label="PlayNime"></div></div>
+</header>
+<main id="det-main">
+<div class="loading"><div class="loader"></div><span>A carregar o anime…</span></div>
+</main>
+<nav class="bottom-nav">
+<a href="home.html" class="nav-item">
+<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg><span>Home</span>
+</a>
+<a href="/mylists" class="nav-item">
+<svg viewBox="0 0 24 24"><path d="M7 3.5h10c.8 0 1.5.7 1.5 1.5v16l-6.5-3.2L5.5 21V5c0-.8.7-1.5 1.5-1.5z"></path></svg>
+<span>My Lists</span>
+</a>
+<a href="/" class="nav-item">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+<span>Browse</span>
+</a>
+<a href="/account" class="nav-item">
+<img class="header-avatar" referrerpolicy="no-referrer" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23444'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%23ddd'/%3E%3Cpath d='M6 36c2-8 8-12 14-12s12 4 14 12' fill='%23ddd'/%3E%3C/svg%3E">
+<span>Account</span>
+</a>
+</nav>
+<div class="toast" id="toast"><span></span></div>
+<script>
+var A="https://graphql.anilist.co";
+var TM="https://api.themoviedb.org/3";
+var TK="8265bd1679663a7ea12ac168da84d2e8";
+var TI="https://image.tmdb.org/t/p/";
+var LK="playnime_lists";
+var BADG=["ecchi","hentai","erotica","erotico","rx","kids","children","educational"];
+var BLOQ=["chibi","chibbi","recap","summary","digest","picture drama","mini anime","short animation","special shorts","break time","petit","commercial","advertisement","promotional video","music video","crayon","shin-chan","pokemon","pocket monsters","transformers","doraemon","precure","pretty cure","anpanman","sazae-san","sazae san","maruko","yokai watch","yo-kai","beyblade","hamtaro","tamagotchi","bananya","ojamajo"];
+var logoCache={};
+try{logoCache=JSON.parse(localStorage.getItem("playnime_logos")||"{}");Object.keys(logoCache).forEach(function(k){if(logoCache[k]==="0")delete logoCache[k]})}catch(e){logoCache={}}
+function esc(v){if(v===undefined||v===null)return "";return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function limpar(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function tempo(p,ms){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(new Error("timeout"))},ms)})])}
+function jaPT(s){return /[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]/.test(s)||/\b(o|a|os|as|de|do|da|um|uma|que|para|com|não|nao|é|e)\b/i.test(s)&&!/\b(the|and|of|in|to|is|was|his|her|their)\b/i.test(s)}
+function genPT(x){var n=limpar(x);var map={action:"Ação",adventure:"Aventura",comedy:"Comédia",romance:"Romance",fantasy:"Fantasia",drama:"Drama","slice of life":"Cotidiano",supernatural:"Sobrenatural",mystery:"Mistério",horror:"Terror",sports:"Desporto",music:"Música",psychological:"Psicológico",thriller:"Suspense",mecha:"Mecha",isekai:"Isekai","sci-fi":"Ficção científica","science fiction":"Ficção científica",school:"Escolar","martial arts":"Artes marciais",military:"Militar",gourmet:"Gourmet","mahou shoujo":"Mahou Shoujo",kids:"Infantil",suspense:"Suspense",ecchi:"",hentai:"",erotica:""};if(map[n]==="")return "";return map[n]||x}
+function cleanGenres(g){return (g||[]).map(genPT).filter(function(x){return x&&BADG.indexOf(limpar(x))<0}).slice(0,5)}
+function idadeDe(g){var t=limpar((g||[]).join(" "));if(t.indexOf("horror")>=0)return "16+";if(t.indexOf("action")>=0)return "14+";return "12+"}
+async function traduzir(txt){if(!txt)return "";var raw=String(txt).replace(/\s+/g," ").trim().slice(0,600);var key="tr:"+limpar(raw).slice(0,90);if(logoCache[key]&&logoCache[key]!=="0")return logoCache[key];if(jaPT(raw)){logoCache[key]=raw;return raw}var t="";try{var r=await tempo(fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(raw)+"&langpair=en|pt"),5000);if(r&&r.ok){var d=await r.json();t=(d&&d.responseData&&d.responseData.translatedText)||"";if(/MYMEMORY|QUERY LENGTH|INVALID/i.test(t))t=""}}catch(e){}if(!t)try{var r2=await tempo(fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q="+encodeURIComponent(raw)),5000);if(r2&&r2.ok){var g=await r2.json();t=(g&&g[0]||[]).map(function(x){return x&&x[0]||""}).join("")}}catch(e){}if(!t)t=raw;logoCache[key]=t;saveLogos();return t}
+function saveLogos(){try{localStorage.setItem("playnime_logos",JSON.stringify(logoCache))}catch(e){}}
+function titulosDe(en,ro,na){var out=[],v={};function add(s){s=String(s||"").trim();if(!s)return;var k=limpar(s);if(v[k])return;v[k]=1;out.push(s);var c=s.replace(/\s*[:\-–]\s*(season|temporada|part|cour).*$/i,"").replace(/\s+\d+(st|nd|rd|th)?\s*season.*$/i,"").replace(/\s+season\s*\d+.*$/i,"").replace(/\s+\(.*\)$/,"").trim();if(c&&c!==s){k=limpar(c);if(!v[k]){v[k]=1;out.push(c)}}var w=c.split(/[:\-–]/)[0].trim();if(w&&w.length>3){k=limpar(w);if(!v[k]){v[k]=1;out.push(w)}}}add(en);add(ro);add(na);return out}
+function pickLogo(logos){if(!Array.isArray(logos)||!logos.length)return "";var i,x,en=[],ok=[];for(i=0;i<logos.length;i++){x=logos[i];if(!x||!x.file_path)continue;if(x.iso_639_1==="en")en.push(x);else if(!x.iso_639_1||x.iso_639_1==="null"||x.iso_639_1==="")ok.push(x)}x=en[0]||ok[0];return x?TI+"w500"+x.file_path:""}
+async function tmdbSearch(kind,title){var r=await tempo(fetch(TM+"/search/"+kind+"?api_key="+TK+"&query="+encodeURIComponent(title)+"&language=en-US"),4500);if(!r||!r.ok)return null;var s=await r.json();var rows=(s&&Array.isArray(s.results))?s.results:[];return rows.filter(function(x){return x&&Array.isArray(x.genre_ids)&&x.genre_ids.indexOf(16)>=0})[0]||rows[0]||null}
+async function tmdbImgs(kind,id){var im=await tempo(fetch(TM+"/"+kind+"/"+id+"/images?api_key="+TK+"&include_image_language=en,null,ja"),4500);if(!im||!im.ok)return null;return im.json()}
+async function fetchArte(names){var logo="",back="",hi="",i,z,d;for(i=0;i<Math.min(names.length,3)&&!(logo&&back);i++){z=await tmdbSearch("tv",names[i]);if(z){if(z.backdrop_path)back=TI+"original"+z.backdrop_path;if(z.poster_path)hi=TI+"original"+z.poster_path;d=await tmdbImgs("tv",z.id);logo=logo||pickLogo(d&&d.logos)}}for(i=0;i<Math.min(names.length,2)&&!logo;i++){z=await tmdbSearch("movie",names[i]);if(z){if(z.backdrop_path&&!back)back=TI+"original"+z.backdrop_path;d=await tmdbImgs("movie",z.id);logo=logo||pickLogo(d&&d.logos)}}for(i=0;i<names.length;i++){if(logo)logoCache[limpar(names[i])]=logo;if(hi)logoCache["ph:"+limpar(names[i])]=hi;if(back)logoCache["bd:"+limpar(names[i])]=back}saveLogos();return{logo:logo,back:back}}
+async function buscaAniList(idAniList,idMal){
+  var campos="id idMal isAdult countryOfOrigin bannerImage seasonYear season status episodes format genres meanScore tags{name} description(asHtml:false) coverImage{extraLarge large medium} title{romaji english native} startDate{year} nextAiringEpisode{episode}";
+  var tent=[];if(idAniList)tent.push({q:"query($id:Int){Media(id:$id,type:ANIME){"+campos+"}}",v:{id:Number(idAniList)}});
+  if(idMal)tent.push({q:"query($id:Int){Media(idMal:$id,type:ANIME){"+campos+"}}",v:{id:Number(idMal)}});
+  for(var i=0;i<tent.length;i++){
+    try{
+      var r=await tempo(fetch(A,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({query:tent[i].q,variables:tent[i].v})}),9000);
+      if(!r||!r.ok)continue;
+      var d=await r.json();
+      if(d&&d.data&&d.data.Media&&d.data.Media.id)return d.data.Media;
+    }catch(e){}
+  }
+  return null;
+}
+function bloqueado(m){
+  if(!m||m.isAdult||(m.countryOfOrigin&&m.countryOfOrigin!=="JP"))return true;
+  var f=String(m.format||"").toUpperCase();
+  if(f&&["TV","ONA","OVA","MOVIE"].indexOf(f)<0)return true;
+  var texto=limpar([m.title&&m.title.english,m.title&&m.title.romaji,(m.tags||[]).map(function(t){return t&&t.name}).join(" "),m.genres].join(" "));
+  for(var i=0;i<BLOQ.length;i++)if(texto.indexOf(BLOQ[i])>=0)return true;
+  var g=limpar((m.genres||[]).join(" "));
+  for(i=0;i<BADG.length;i++)if(g.indexOf(BADG[i])>=0)return true;
+  return false;
+}
+var TABS=[{k:"watchlist",n:"Watchlist",icon:'<path d="M12 5v14M5 12h14"/>'},{k:"watching",n:"Watching",icon:'<circle cx="12" cy="12" r="8"/><path d="M10 9l5 3-5 3z"/>'},{k:"completed",n:"Completed",icon:'<path d="M5 13l4 4L19 7"/>'},{k:"favorites",n:"Favorites",icon:'<path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z"/>'}];
+function readLists(){try{var d=JSON.parse(localStorage.getItem(LK)||"{}");return{watchlist:d.watchlist||[],watching:d.watching||[],completed:d.completed||[],favorites:d.favorites||[]}}catch(e){return{watchlist:[],watching:[],completed:[],favorites:[]}}}
+var IT=null;
+function inList(k){return readLists()[k].some(function(i){return Number(i.id)===Number(IT.id)})}
+function toggle(k){
+  var lists=readLists(),has=inList(k),next={};
+  ["watchlist","watching","completed","favorites"].forEach(function(x){next[x]=lists[x].slice()});
+  if(has){next[k]=next[k].filter(function(i){return Number(i.id)!==Number(IT.id)})}
+  else{
+    if(k!=="favorites")["watchlist","watching","completed"].forEach(function(o){next[o]=next[o].filter(function(i){return Number(i.id)!==Number(IT.id)})});
+    next[k].unshift({id:Number(IT.id),title:IT.title,cover:IT.poster,banner:IT.banner||"",logo:IT.logo||"",episodes:IT.episodes||0,score:IT.score||0,added:Date.now()});
+  }
+  try{localStorage.setItem(LK,JSON.stringify(next))}catch(e){}
+  pintarBotoes();
+  toast(has?("Removido de "+label(k)):("Adicionado a "+label(k)));
+}
+function label(k){for(var i=0;i<TABS.length;i++)if(TABS[i].k===k)return TABS[i].n;return k}
+function pintarBotoes(){
+  var box=document.getElementById("list-btns");if(!box)return;
+  box.innerHTML=TABS.map(function(t){
+    var on=inList(t.k);
+    return '<button class="list-btn'+(on?" on":"")+'" type="button" data-k="'+t.k+'"><svg viewBox="0 0 24 24">'+t.icon+'</svg>'+(on?"✓ ":"+ ")+t.n+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll(".list-btn"),function(b){b.onclick=function(){toggle(b.getAttribute("data-k"))}});
+}
+var toastTimer=null;
+function toast(msg){var t=document.getElementById("toast");t.querySelector("span").textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},1800)}
+function fmtPT(f){f=String(f||"").toUpperCase();return{TV:"Série",MOVIE:"Filme",OVA:"OVA",ONA:"ONA",SPECIAL:"Especial"}[f]||"Anime"}
+function stPT(s){s=String(s||"").toUpperCase();return{RELEASING:"Em exibição",FINISHED:"Concluído",NOT_YET_RELEASED:"Estreia breve",CANCELLED:"Cancelado",HIATUS:"Em pausa"}[s]||""}
+function pintar(m,arte){
+  var en=(m.title&&m.title.english)||"",ro=(m.title&&m.title.romaji)||"",na=(m.title&&m.title.native)||"";
+  var names=titulosDe(en,ro,na);
+  var banner=(arte&&arte.back)||m.bannerImage||"";
+  var poster=(m.coverImage&&(m.coverImage.extraLarge||m.coverImage.large||m.coverImage.medium))||"";
+  var logo=(arte&&arte.logo)||"";
+  var gens=cleanGenres(m.genres);
+  var year=(m.startDate&&m.startDate.year)||(m.seasonYear||"");
+  var eps=m.episodes||0;
+  IT={id:m.id,title:en||ro||na||"Anime",poster:poster,banner:banner,logo:logo,episodes:eps,score:m.meanScore||0};
+  var meta=[];if(year)meta.push(String(year));meta.push(fmtPT(m.format));
+  if(eps)meta.push(eps+" ep");meta.push(idadeDe(m.genres));
+  var st=stPT(m.status);
+  var html='<section class="hero">'+(banner?'<img src="'+esc(banner)+'" alt="" referrerpolicy="no-referrer">':'<img src="'+esc(poster)+'" alt="" style="filter:blur(22px) brightness(.55);transform:scale(1.15)" referrerpolicy="no-referrer">')+'<div class="shade"></div></section>'
+  +'<section class="info"><div class="top"><div class="poster-wrap"><img src="'+esc(poster)+'" alt="'+esc(IT.title)+'" referrerpolicy="no-referrer"></div><div class="brand-box">'+(logo?'<img class="brand" src="'+esc(logo)+'" alt="'+esc(IT.title)+'">':'<h1 class="title">'+esc(IT.title)+"</h1>")+'<p class="meta">'+esc(meta.join(" • "))+"</p></div></div>"
+  +(logo?'<h1 class="title" style="margin-top:12px;font-size:17px">'+esc(IT.title)+"</h1>":"")
+  +(gens.length?'<div class="chips">'+gens.map(function(g){return '<span class="chip">'+esc(g)+"</span>"}).join("")+(st?'<span class="chip">'+esc(st)+"</span>":"")+"</div>":(st?'<div class="chips"><span class="chip">'+esc(st)+"</span></div>":""))
+  +'<div class="stats"><div class="stat"><b>'+(m.meanScore?"★ "+(m.meanScore/10).toFixed(1):"—")+'</b><span>Nota</span></div><div class="stat"><b>'+(eps||"—")+'</b><span>Episódios</span></div><div class="stat"><b>'+(year||"—")+'</b><span>Ano</span></div><div class="stat"><b>'+(m.nextAiringEpisode&&m.nextAiringEpisode.episode?m.nextAiringEpisode.episode:(eps||"—"))+'</b><span>Próx. ep</span></div></div>'
+  +'<div class="section"><h2>Sinopse</h2></div><p class="syn" id="syn" style="padding:0 16px"></p>'
+  +'<div class="section"><h2>As tuas listas</h2></div><div class="lists" id="list-btns"></div></section>';
+  var main=document.getElementById("det-main");main.innerHTML=html;
+  document.title=(IT.title+" — PlayNime");
+  pintarBotoes();
+  var synEl=document.getElementById("syn");
+  var raw=String(m.description||"").replace(/<[^>]+>/g," ").replace(/\([^)]*\)\s*$/,"").replace(/\s+/g," ").trim();
+  if(!raw){synEl.textContent="Sem sinopse disponível."}
+  else{
+    var curto=raw.length>420;var visivel=curto?raw.slice(0,420).replace(/\s+\S*$/,"")+"…":raw;
+    synEl.textContent=visivel;
+    var ptFull=null,ptVisivel=null;
+    function mostrar(full){
+      if(full){synEl.textContent=ptFull||raw;b.textContent="Ver menos"}
+      else{synEl.textContent=ptVisivel||visivel;b.textContent="Ver mais"}
+    }
+    if(curto){
+      var b=document.createElement("button");b.className="syn-more";b.textContent="Ver mais";
+      b.onclick=function(){mostrar(b.textContent==="Ver mais")};
+      synEl.after(b);
+      traduzir(raw).then(function(pt){if(pt&&pt!==raw){ptFull=pt;ptVisivel=pt.length>420?pt.slice(0,420).replace(/\s+\S*$/,"")+"…":pt;if(b.textContent==="Ver mais")synEl.textContent=ptVisivel}});
+    }else{
+      traduzir(raw).then(function(pt){if(pt&&pt!==raw)synEl.textContent=pt});
+    }
+  }
+  if(logo){var bb=document.querySelector(".brand-box .brand");if(bb){var h=document.querySelector(".brand-box");if(h)bb.alt=IT.title}}
+}
+function erro(msg){
+  document.getElementById("det-main").innerHTML='<div class="erro"><strong>Anime não encontrado</strong>'+esc(msg||"Verifica a ligação e tenta novamente.")+'<div style="margin-top:16px"><a href="home.html" style="color:var(--p);font-weight:700;text-decoration:none;font-size:14px">Voltar à Home</a></div></div>';
+}
+function syncAvatar(){
+  try{
+    var p=JSON.parse(localStorage.getItem("playnime_profile")||"{}");
+    var url=typeof p.avatar==="string"?p.avatar:"";
+    if(!url)return;
+    Array.prototype.forEach.call(document.querySelectorAll(".nav-item .header-avatar"),function(img){img.src=url});
+  }catch(e){}
+}
+(async function(){
+  syncAvatar();
+  window.addEventListener("storage",syncAvatar);window.addEventListener("pageshow",syncAvatar);
+  var q=new URLSearchParams(location.search);
+  var idAniList=q.get("id"),idMal=q.get("mal");
+  if((!idAniList||!/^\d+$/.test(idAniList))&&(!idMal||!/^\d+$/.test(idMal))){erro("Nenhum anime selecionado.");return}
+  var m=await buscaAniList(idAniList&&/^\d+$/.test(idAniList)?idAniList:null,idMal&&/^\d+$/.test(idMal)?idMal:null);
+  if(!m){erro("");return}
+  if(bloqueado(m)){erro("Este título não está disponível no PlayNime.");return}
+  var en=(m.title&&m.title.english)||"",ro=(m.title&&m.title.romaji)||"",na=(m.title&&m.title.native)||"";
+  var names=titulosDe(en,ro,na),arte={logo:"",back:""},i;
+  for(i=0;i<names.length&&!arte.logo;i++){arte.logo=logoCache[limpar(names[i])]||""}
+  for(i=0;i<names.length&&!arte.back;i++){arte.back=logoCache["bd:"+limpar(names[i])]||""}
+  pintar(m,arte);
+  if(!arte.logo||!arte.back){
+    fetchArte(names).then(function(r){
+      if(!r.logo&&!r.back)return;
+      m.bannerImage=m.bannerImage||r.back;
+      IT.logo=IT.logo||r.logo;IT.banner=IT.banner||r.back;
+      if(r.logo&&!document.querySelector(".brand")){var bb=document.querySelector(".brand-box");if(bb){var t=bb.querySelector(".title");if(t){var im=document.createElement("img");im.className="brand";im.src=r.logo;im.alt=IT.title;bb.replaceChild(im,t)}}}
+      if(r.back){var h=document.querySelector(".hero img");if(h&&!h.getAttribute("data-keep")){h.src=r.back;h.style.filter="";h.style.transform=""}}
+      pintarBotoes();
+    }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
