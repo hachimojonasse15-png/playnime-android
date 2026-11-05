@@ -355,7 +355,12 @@ function BrowsePage() {
           const image = item.coverImage?.extraLarge ?? item.coverImage?.large;
           if (!title || !image || !item.logoUrl) return null;
           return (
-            <article className="anime-item" key={item.id}>
+            <a
+              className="anime-item"
+              key={item.id}
+              href={`/detalhes.html?id=${item.id}${item.idMal ? `&mal=${item.idMal}` : ""}`}
+              aria-label={`Open ${title} details`}
+            >
               <div className="anime-cover">
                 <img src={image} alt={`${title} cover`} loading="lazy" referrerPolicy="no-referrer" />
                 <div className="cover-logo-wrap">
@@ -368,7 +373,7 @@ function BrowsePage() {
                   />
                 </div>
               </div>
-            </article>
+            </a>
           );
         })}
         {!loading && !error && anime.length === 0 && (
