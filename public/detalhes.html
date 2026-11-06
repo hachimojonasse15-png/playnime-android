@@ -17,7 +17,6 @@ body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:88px
 .header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(7,7,7,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--nav-border)}
 .header .back{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
 .header .back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.logo-icon{width:96px;height:28px;background:linear-gradient(90deg,#a855f7,#7c3aed);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 28'%3E%3Ctext x='0' y='21' font-family='Arial' font-weight='900' font-size='20' fill='black'%3EPlayNime%3C/text%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 28'%3E%3Ctext x='0' y='21' font-family='Arial' font-weight='900' font-size='20' fill='black'%3EPlayNime%3C/text%3E%3C/svg%3E") no-repeat center/contain}
 .header-actions{display:flex;align-items:center;gap:6px}
 .icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;background:none;border:0;color:var(--text);cursor:pointer;border-radius:50%}
 .icon-btn:active{background:rgba(255,255,255,.08)}
@@ -46,7 +45,7 @@ main{max-width:720px;margin:0 auto}
 .chip{border:1px solid var(--border);background:var(--card);color:#cfcfcf;font-size:11px;font-weight:600;border-radius:999px;padding:6px 12px}
 .actions{display:flex;justify-content:space-around;max-width:480px;margin:0 auto;padding:20px 16px 2px}
 .act{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;padding:2px 8px}
-.act svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .act.on{color:var(--p)}
 .act.on svg{fill:var(--p);stroke:var(--p)}
 .act .badge{position:absolute;top:-8px;right:2px;background:var(--badge);color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
@@ -71,9 +70,6 @@ main{max-width:720px;margin:0 auto}
 .ep-info{flex:1;min-width:0}
 .ep-title{font-size:14px;font-weight:700;line-height:1.35}
 .ep-min{margin-top:4px;font-size:12px;color:var(--muted);font-weight:600}
-.ep-comment{position:relative;flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;background:none;border:0;color:var(--muted);cursor:pointer;border-radius:50%}
-.ep-comment svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ep-badge{position:absolute;top:-2px;right:-4px;background:var(--badge);color:#fff;font-size:10px;font-weight:800;border-radius:999px;min-width:17px;padding:1px 4px;text-align:center}
 .ep-empty{color:var(--muted);font-size:13px;padding:6px 16px}
 .sheet{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center}
 .sheet-box{width:100%;max-width:720px;background:var(--sheet);border-radius:18px 18px 0 0;padding:18px 16px 26px;max-height:78vh;display:flex;flex-direction:column}
@@ -112,7 +108,6 @@ main{max-width:720px;margin:0 auto}
 <a class="back" href="javascript:history.length>1?history.back():location.href='home.html'">
 <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg>Voltar
 </a>
-<div class="logo"><div class="logo-icon" aria-label="PlayNime"></div></div>
 <div class="header-actions">
 <button class="icon-btn" id="btn-notif" type="button" aria-label="Avisos de novos episódios">
 <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
@@ -240,7 +235,7 @@ function cadeiaTemporadas(m){
   try{(m.relations&&m.relations.edges||[]).forEach(function(e){
     var rel=String(e.relationType||"").toUpperCase(),n=e.node;
     if(!n||!n.id)return;
-    if(["PREQUEL","SEQUEL","PARENT","ALTERNATIVE_VERSION"].indexOf(rel)<0)return;
+    if(["PREQUEL","SEQUEL","PARENT"].indexOf(rel)<0)return;
     var f=String(n.format||"").toUpperCase();
     if(f&&["TV","ONA","OVA"].indexOf(f)<0)return;
     if(n.countryOfOrigin&&n.countryOfOrigin!=="JP")return;
@@ -296,16 +291,12 @@ function pintarSinopseToggle(){
 function pintarEpisodios(){
   var box=document.getElementById("episodios");if(!box)return;
   var arr=EPI.slice();if(EPSort==="recentes")arr.reverse();
-  if(!arr.length){box.innerHTML='<p class="ep-empty">Sem episódios disponíveis.</p>';return}
+  if(!arr.length){box.innerHTML='<p class="ep-empty">Sem episódios lançados disponíveis.</p>';return}
   box.innerHTML=arr.map(function(e){
     var t=e.tPT||e.t||("Episódio "+e.n);
-    var c=epComentarios(e.n);
     return '<div class="ep-row"><div class="ep-thumb">'+(e.img?'<img src="'+esc(e.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':"")+"</div>"
-      +'<div class="ep-info"><div class="ep-title">'+e.n+". "+esc(t)+"</div>"+(e.min?'<div class="ep-min">'+e.min+" minutos</div>":"")+"</div>"
-      +'<button class="ep-comment" type="button" data-n="'+e.n+'" aria-label="Comentários do episódio '+e.n+'">'+SVG_CMT.replace("<svg",'<svg class="ec-ic"')+(c?'<span class="ep-badge">'+c+"</span>":"")+"</button></div>";
+      +'<div class="ep-info"><div class="ep-title">'+e.n+". "+esc(t)+"</div>"+(e.min?'<div class="ep-min">'+e.min+" minutos</div>":"")+"</div></div>";
   }).join("");
-  Array.prototype.forEach.call(box.querySelectorAll(".ep-comment"),function(b){
-    b.onclick=function(){abrirComentarios(Number(b.getAttribute("data-n")))};});
 }
 async function carregarEpisodios(m){
   var eps=[];
@@ -319,18 +310,27 @@ async function carregarEpisodios(m){
       var e=dados.episodes[k];if(!e)return;
       var t=(e.title&&(e.title.en||e.title["x-jat"]))||e.title||"";
       if(typeof t==="object")t=t.en||"";
-      eps.push({n:Number(e.episode||k),t:String(t||""),img:e.image||"",min:Number(e.runtime||e.length||m.duration||0)});
+      eps.push({n:Number(e.episode||k),t:String(t||""),img:e.image||"",min:Number(e.runtime||e.length||m.duration||0),airdate:e.airdate||e.airDate||""});
     });
   }
   if(!eps.length&&m.streamingEpisodes&&m.streamingEpisodes.length){
     m.streamingEpisodes.forEach(function(s,i){
       var t=String(s.title||"").replace(/^Episode\s*\d+\s*[-–:]\s*/i,"").trim();
-      eps.push({n:i+1,t:t,img:s.thumbnail||"",min:Number(m.duration||0)});
+      eps.push({n:i+1,t:t,img:s.thumbnail||"",min:Number(m.duration||0),confirmed:true});
     });
   }
-  eps=eps.filter(function(e){return e.n>0});
+  var today=new Date().toISOString().slice(0,10);
+  var nextEpisode=Number(m.nextAiringEpisode&&m.nextAiringEpisode.episode||0);
+  var totalEpisodes=Number(m.episodes||0);
+  eps=eps.filter(function(e){
+    if(!e.n||e.n<1)return false;
+    if(totalEpisodes>0&&e.n>totalEpisodes)return false;
+    if(nextEpisode>0&&e.n>=nextEpisode)return false;
+    var date=String(e.airdate||"").slice(0,10);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(date))return date<=today;
+    return !!e.confirmed||String(m.status||"").toUpperCase()==="FINISHED";
+  });
   eps.sort(function(a,b){return a.n-b.n});
-  if(!eps.length){var total=m.episodes||0;for(var i=1;i<=total;i++)eps.push({n:i,t:"",img:"",min:Number(m.duration||0)})}
   EPI=eps;
   pintarEpisodios();
   eps.forEach(function(e,i){
@@ -404,8 +404,8 @@ function pintar(m,arte){
   +(gens.length?'<div class="chips">'+gens.map(function(g){return '<span class="chip">'+esc(g)+"</span>"}).join("")+(st?'<span class="chip">'+esc(st)+"</span>":"")+"</div>":(st?'<div class="chips"><span class="chip">'+esc(st)+"</span></div>":""))
   +'<div class="actions" id="accoes"></div>'
   +'<div class="stats"><div class="stat"><b>'+(m.meanScore?"★ "+(m.meanScore/10).toFixed(1):"—")+'</b><span>Nota</span></div><div class="stat"><b>'+(eps||"—")+'</b><span>Episódios</span></div><div class="stat"><b>'+(year||"—")+'</b><span>Ano</span></div><div class="stat"><b>'+(m.nextAiringEpisode&&m.nextAiringEpisode.episode?m.nextAiringEpisode.episode:(eps||"—"))+'</b><span>Próx. ep</span></div></div>'
-  +'<div class="section"><h2>Sinopse</h2></div><p class="syn clamped" id="syn" style="padding:0 16px"></p><button class="syn-toggle" id="syn-toggle" type="button" aria-label="Mostrar sinopse completa"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>'
-  +'<div class="section"><h2>Episódios</h2></div><div class="season-bar" id="season-bar"></div><div class="episodios" id="episodios"><div class="loading" style="padding:20px 0"><div class="loader" style="width:24px;height:24px;border-width:2px"></div></div></div></section>';
+  +'<p class="syn clamped" id="syn" style="padding:0 16px"></p><button class="syn-toggle" id="syn-toggle" type="button" aria-label="Mostrar sinopse completa"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>'
+  +'<div class="season-bar" id="season-bar"></div><div class="episodios" id="episodios"><div class="loading" style="padding:20px 0"><div class="loader" style="width:24px;height:24px;border-width:2px"></div></div></div></section>';
   var main=document.getElementById("det-main");main.innerHTML=html;
   document.title=(IT.title+" — PlayNime");
   pintarAccoes();

@@ -18,3 +18,4 @@
 - [x] Refazer My Lists: começa vazio, linhas com capa + título + ano/episódios e ícone para tirar o anime
 - [x] Tocar numa capa do Browse abre os detalhes do anime
 - [x] Testar detalhes (notificações, partilhar, seta da sinopse, temporadas), My Lists e Browse no navegador
+- [x] Refinar detalhes: ícones leves, títulos removidos, temporadas corretas e episódios lançados
