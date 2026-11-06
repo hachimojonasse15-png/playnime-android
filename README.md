@@ -1,4 +1,4 @@
-# Anime Watchlist Hub
+# PlayNime-Android Hub
 
 Corrija meu código o problema e tem desenhos animados e chibbi recaps quero que bloqueies todo tipo de desenho só deixa anime e outra coisa cada capa deve ter o seu logo em inglês só isso <!DOCTYPE html>
 
