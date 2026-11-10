@@ -426,8 +426,7 @@ function pintar(m,arte){
   var year=(m.startDate&&m.startDate.year)||(m.seasonYear||"");
   var eps=m.episodes||0;
   IT={id:m.id,title:en||ro||na||"Anime",poster:poster,banner:banner,logo:logo,episodes:eps,year:Number(year||0),score:m.meanScore||0};
-  var meta=[];if(year)meta.push(String(year));meta.push(fmtPT(m.format));
-  if(eps)meta.push(eps+" ep");meta.push(idadeDe(m.genres));
+  var meta=[fmtPT(m.format),idadeDe(m.genres)];
   var st=stPT(m.status);
   TMP=cadeiaTemporadas(m);
   var html='<section class="hero">'+(banner?'<img src="'+esc(banner)+'" alt="" referrerpolicy="no-referrer">':'<img src="'+esc(poster)+'" alt="" style="filter:blur(22px) brightness(.55);transform:scale(1.15)" referrerpolicy="no-referrer">')+'<div class="shade"></div></section>'
@@ -435,7 +434,6 @@ function pintar(m,arte){
   +(logo?'<h1 class="title" style="margin-top:12px;font-size:17px">'+esc(IT.title)+"</h1>":"")
   +(gens.length?'<div class="chips">'+gens.map(function(g){return '<span class="chip">'+esc(g)+"</span>"}).join("")+(st?'<span class="chip">'+esc(st)+"</span>":"")+"</div>":(st?'<div class="chips"><span class="chip">'+esc(st)+"</span></div>":""))
   +'<div class="actions" id="accoes"></div>'
-  +'<div class="stats"><div class="stat"><b>'+(m.meanScore?"★ "+(m.meanScore/10).toFixed(1):"—")+'</b><span>Nota</span></div><div class="stat"><b>'+(eps||"—")+'</b><span>Episódios</span></div><div class="stat"><b>'+(year||"—")+'</b><span>Ano</span></div><div class="stat"><b>'+(m.nextAiringEpisode&&m.nextAiringEpisode.episode?m.nextAiringEpisode.episode:(eps||"—"))+'</b><span>Próx. ep</span></div></div>'
   +'<p class="syn clamped" id="syn" style="padding:0 16px"></p><button class="syn-toggle" id="syn-toggle" type="button" aria-label="Mostrar sinopse completa"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></button>'
   +'<div class="season-bar" id="season-bar"></div><div class="episodios" id="episodios"><div class="loading" style="padding:20px 0"><div class="loader" style="width:24px;height:24px;border-width:2px"></div></div></div></section>';
   var main=document.getElementById("det-main");main.innerHTML=html;

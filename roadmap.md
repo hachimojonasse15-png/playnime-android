@@ -19,3 +19,4 @@
 - [x] Tocar numa capa do Browse abre os detalhes do anime
 - [x] Testar detalhes (notificações, partilhar, seta da sinopse, temporadas), My Lists e Browse no navegador
 - [x] Refinar detalhes: ícones leves, títulos removidos, temporadas corretas e episódios lançados
+- [x] Remover nota, quantidade de episódios, ano e próximo episódio dos detalhes; manter o título próprio de cada anime
