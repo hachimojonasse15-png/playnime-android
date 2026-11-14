@@ -28,22 +28,29 @@ jobs:
       - name: Install Capacitor
         run: npm install @capacitor/core @capacitor/cli @capacitor/android
 
+      - name: Build Web
+        run: |
+          npm run build
+          echo "--- O QUE FOI CRIADO ---"
+          ls -la
+          ls -la dist || ls -la build || echo "sem dist nem build"
+
       - name: Init Capacitor
         run: npx cap init PlayNime com.playnime.app --web-dir=dist || true
 
-      - name: Build Web
-        run: npm run build
+      - name: Fix dist folder
+        run: |
+          if [ ! -d "dist" ] && [ -d "build" ]; then
+            cp -r build dist
+          fi
+          ls -la dist
 
       - name: Add Android
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          npx cap add android || true
           npx cap sync android
 
       - name: Build APK
-        env:
-          ANDROID_HOME: /usr/lib/android-sdk
         run: |
           cd android
           chmod +x gradlew
